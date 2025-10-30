@@ -35,7 +35,7 @@ trait ApiResponse
             'success' => true,
             'message' => $message,
             'data' => $data->items(),
-            'pagination' => [
+            'meta' => [
                 'total' => $data->total(),
                 'per_page' => $data->perPage(),
                 'current_page' => $data->currentPage(),

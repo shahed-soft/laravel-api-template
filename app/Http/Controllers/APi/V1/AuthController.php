@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\APi\V1\Auth;
+namespace App\Http\Controllers\APi\V1;
 
 use App\Http\Controllers\Controller;
 use App\Traits\ApiResponse;
@@ -15,11 +15,11 @@ class AuthController extends Controller
     {
         $request->validate([
             'username' => ['required', 'email'],
-            'password' => ['required'],
+            'password' => ['required', 'min:8'],
         ]);
 
         if (!Auth::attempt(['email' => $request->username, 'password' => $request->password])) {
-            return response()->json(['message' => 'Invalid credentials'], 401);
+            return response()->json(['message' => 'Invalid credentials'], 400);
         }
 
         $user = Auth::user();

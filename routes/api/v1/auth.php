@@ -1,7 +1,6 @@
 <?php
 
-use App\Http\Controllers\APi\V1\Auth\AuthController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\APi\V1\AuthController;
 use Illuminate\Support\Facades\Route;
 
 
